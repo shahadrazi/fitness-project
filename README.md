@@ -1,73 +1,185 @@
-# Welcome to your Lovable project
 
-## Project info
+---
 
-**URL**: https://lovable.dev/projects/a7251e31-a83e-43b1-81e4-e2b800f36879
+# 🏋️‍♂️ Fitness Tracker App
 
-## How can I edit this code?
+A full-stack fitness tracking application built with **Supabase**, **Lovable**, **React**, and **Node.js**.
+Users can sign up, log in, view workouts, track completed workouts, and manage their profiles — all with secure authentication and a modern UI.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 🚀 Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a7251e31-a83e-43b1-81e4-e2b800f36879) and start prompting.
+### 🔐 Authentication
 
-Changes made via Lovable will be committed automatically to this repo.
+* Email + Password Sign Up & Login
+* Auto-created user profile
+* Secure Row-Level Security (RLS) policies
 
-**Use your preferred IDE**
+### 👤 User Profiles
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+* Stores full name & avatar
+* Automatically created on signup
+* Only users can view/update their own profile
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 🏃 Workouts
 
-Follow these steps:
+* Browse public workouts
+* Filter by category & difficulty
+* Detailed workout pages
+* Sample workouts preloaded
+
+### 📊 Workout Tracking
+
+* Track completed workouts
+* Calories burned & duration
+* User-only workout history
+* Delete your own workout records
+
+---
+
+## 🗄️ Database Schema (Supabase)
+
+### **profiles**
+
+Stores user information
+
+* `id` (PK, FK → auth.users)
+* `full_name`
+* `avatar_url`
+* `created_at`, `updated_at`
+
+### **workouts**
+
+Static workout library
+
+* `id`
+* `name`
+* `description`
+* `category`
+* `duration`
+* `difficulty`
+* `calories`
+* `image_url`
+* `exercises` (JSONB)
+
+### **user_workouts**
+
+Tracks completed user workouts
+
+* `user_id`
+* `workout_id`
+* `completed_at`
+* `duration`
+* `calories_burned`
+
+---
+
+## 🛡️ Security (RLS)
+
+### Profiles
+
+✔ Users can view/update/insert **only their own profile**.
+
+### Workouts
+
+✔ Public: anyone can read
+❌ Only admin can write (server-controlled)
+
+### User Workouts
+
+✔ Users can insert/view/delete **only their own workout history**
+
+---
+
+## 🎨 Frontend (Lovable React)
+
+### Pages Included:
+
+* **Landing Page** (hero section, features)
+* **Login / Signup**
+* **Dashboard** (workout stats)
+* **Workout Library** (browse & filter)
+* **Workout Details**
+* **Profile Page** (profile + workout history)
+
+### UI Design:
+
+* Orange & pink athletic gradient theme
+* Responsive layout
+* Smooth animations
+* Clean modern cards
+
+---
+
+## 🧪 API Testing (Postman)
+
+Endpoints tested:
+
+* /auth/signup
+* /auth/login
+* /auth/me
+* /profiles/update
+* /workouts
+* /user-workouts/add
+* /user-workouts/history
+* /user-workouts/delete
+
+All responses verified for success & RLS behavior.
+
+---
+
+## 🛠️ Technologies Used
+
+### **Backend**
+
+* Supabase (Auth + DB + RLS)
+* PostgreSQL
+* SQL Triggers & Functions
+
+### **Frontend**
+
+* React
+* TailwindCSS
+* Supabase JS Client
+* Lovable Cloud Deployment
+
+### **Tools**
+
+* Postman
+* GitHub
+* VSCode
+
+---
+
+## 📦 How to Run
+
+### 1. Clone project
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+git clone <your-repo-url>
+cd fitness-app
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### 2. Install dependencies
 
-# Step 3: Install the necessary dependencies.
-npm i
+```sh
+npm install
+```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 3. Add Supabase environment vars
+
+Create `.env`:
+
+```
+VITE_SUPABASE_URL=your_url
+VITE_SUPABASE_ANON_KEY=your_key
+```
+
+### 4. Run
+
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a7251e31-a83e-43b1-81e4-e2b800f36879) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
